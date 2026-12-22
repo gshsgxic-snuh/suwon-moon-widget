@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="수원에서 보이는 달의 위상, 방향, 고도와 월출·월몰 시각입니다.">
+  <title>수원 하늘 창</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/astronomy.browser.min.js" defer></script>
+  <script src="astronomy.js" defer></script>
+  <script src="moon-renderer.js" defer></script>
+  <script src="widget.js" defer></script>
+</head>
+<body>
+  <main class="moon-widget">
+    <div class="sky-frame">
+      <section class="sky-scene" aria-labelledby="suwon-sky-title" data-zoom="false" data-visible="false" data-render="loading">
+        <div class="sky-painted" aria-hidden="true">
+          <div class="sky-afterglow"></div>
+          <div class="sky-daylight"></div>
+          <div class="sky-stars"></div>
+          <div class="sky-high-cloud"></div>
+          <div class="sky-ridge sky-ridge-far"></div>
+          <div class="sky-ridge sky-ridge-middle"></div>
+          <div class="sky-valley-mist"></div>
+          <div class="sky-town"></div>
+          <div class="sky-ridge sky-ridge-near"></div>
+          <div class="sky-eaves"><i></i><b></b></div>
+        </div>
+  
+        <header class="sky-scene-heading">
+          <h2 id="suwon-sky-title">수원 하늘 창</h2>
+          <p class="sky-phase">수원 · 한국시간</p>
+        </header>
+  
+        <div id="suwon-portrait-moon" class="sky-moon-marker" aria-hidden="true">
+          <div class="sky-moon-glow"></div>
+          <canvas width="192" height="192"></canvas>
+        </div>
+  
+        <p class="sky-load-status" role="status">달 표면 불러오는 중</p>
+  
+        <div class="sky-compass" aria-hidden="true">
+          <div class="sky-compass-needle"></div>
+          <span>남</span><span>남서</span><span>서</span>
+        </div>
+      </section>
+    </div>
+  
+    <div class="sky-readout">
+      <div class="sky-now">
+        <div class="sky-readout-summary" aria-live="polite" aria-atomic="true">
+          <strong class="sky-position">남서쪽 · 고도 27°</strong>
+          <span class="sky-rise-set"></span>
+        </div>
+        <button class="sky-zoom-button" type="button" aria-controls="suwon-portrait-moon" aria-pressed="false" disabled>달 확대</button>
+      </div>
+      <div class="sky-time-control">
+        <div class="sky-time-label">
+          <label for="suwon-sky-portrait-time">시간 미리보기</label>
+          <output for="suwon-sky-portrait-time">지금</output>
+        </div>
+        <input id="suwon-sky-portrait-time" type="range" min="0" max="360" step="15" value="0"
+          aria-valuetext="지금" disabled>
+        <div class="sky-time-ticks" aria-hidden="true"><span>지금</span><span>+3시간</span><span>+6시간</span></div>
+      </div>
+    </div>
+  </main>
+  <noscript>달의 위치를 계산하려면 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>

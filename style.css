@@ -1,0 +1,401 @@
+html {
+  font: 14px system-ui, "Malgun Gothic", sans-serif;
+}
+
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+.moon-widget {
+  color-scheme: dark;
+  --blue: #698bc9;
+  --purple: #9c7ca9;
+  --orange: #e4a47a;
+  --scene-black: #121622;
+  --scene-ink: #eef2ff;
+  --scene-top: color-mix(in oklab, var(--scene-black) 86%, var(--blue, #5d89db));
+  --scene-blue: color-mix(in oklab, var(--scene-black) 64%, var(--blue, #5d89db));
+  --scene-violet: color-mix(in oklab, var(--scene-black) 46%, var(--purple, #997ab8));
+  --scene-gold: color-mix(in oklab, var(--orange, #e39967) 66%, var(--scene-violet));
+  --frame-light: color-mix(in oklab, var(--scene-black) 75%, var(--scene-ink));
+  --frame-deep: color-mix(in oklab, var(--scene-black) 97%, var(--scene-ink));
+  --metal-glint: color-mix(in srgb, var(--scene-ink) 28%, transparent);
+  color: var(--scene-ink);
+  box-sizing: border-box;
+  width: min(100%, 216px);
+  overflow: hidden;
+  margin-inline: auto;
+  border: 1px solid var(--frame-light);
+  border-radius: 14px;
+  background: var(--scene-black);
+}
+
+.moon-widget *, .moon-widget *::before, .moon-widget *::after { box-sizing: border-box; }
+
+.moon-widget .sky-frame {
+  display: flex;
+  aspect-ratio: 1 / 1.08;
+  padding: 5px 5px 0;
+  background: linear-gradient(145deg, var(--frame-light), var(--frame-deep) 35%, var(--scene-black) 68%, var(--frame-light));
+  box-shadow: inset 0 1px 1px var(--metal-glint), inset 0 -3px 4px var(--scene-black);
+}
+
+.moon-widget .sky-scene {
+  --dusk: 0.56;
+  --daylight: 0;
+  --stars: 0.72;
+  --moon-opacity: 0;
+  --sky-x: 51%;
+  --sky-y: 47%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px 9px 4px 4px;
+  color: var(--scene-ink);
+  background: var(--scene-top);
+}
+
+.moon-widget [data-render="ready"][data-visible="true"],
+.moon-widget [data-render="ready"][data-zoom="true"] { --moon-opacity: 1; }
+
+.moon-widget .sky-scene::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--metal-glint);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--scene-ink) 7%, transparent), transparent 24% 79%, color-mix(in srgb, var(--scene-ink) 4%, transparent));
+  box-shadow: inset 0 0 17px 2px color-mix(in srgb, var(--scene-black) 65%, transparent);
+  pointer-events: none;
+}
+
+.moon-widget .sky-painted { position: absolute; inset: 0; overflow: hidden; }
+
+.moon-widget .sky-afterglow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 57% 32% at 69% 74%, color-mix(in srgb, var(--scene-gold) 86%, transparent), transparent 86%),
+    linear-gradient(180deg, var(--scene-top), var(--scene-blue) 38%, var(--scene-violet) 76%, var(--scene-gold));
+  opacity: var(--dusk);
+  transition: opacity 480ms ease;
+}
+
+.moon-widget .sky-daylight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3676b3, #508fbe 46%, #a5c4d4 86%, #eadcc6);
+  opacity: var(--daylight);
+  transition: opacity 480ms ease;
+}
+
+.moon-widget .sky-stars {
+  position: absolute;
+  inset: -2%;
+  opacity: var(--stars);
+  transform: translate(calc(var(--parallax-x, 0) * 1px), calc(var(--parallax-y, 0) * 1px));
+  transition: opacity 480ms ease;
+}
+
+.moon-widget .sky-stars i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--scene-ink);
+}
+
+.moon-widget .sky-high-cloud {
+  position: absolute;
+  inset: 46% -5% 11%;
+  background:
+    radial-gradient(ellipse 46% 7% at 18% 28%, color-mix(in srgb, var(--scene-ink) 28%, transparent), transparent 93%),
+    radial-gradient(ellipse 27% 6% at 66% 57%, color-mix(in srgb, var(--scene-ink) 24%, transparent), transparent 92%),
+    radial-gradient(ellipse 60% 11% at 49% 67%, color-mix(in srgb, var(--scene-gold) 60%, transparent), transparent 89%),
+    radial-gradient(ellipse 48% 7% at 93% 23%, color-mix(in srgb, var(--scene-gold) 34%, transparent), transparent 95%);
+  transform: translate(calc(var(--parallax-x, 0) * 2px), calc(var(--parallax-y, 0) * 2px)) rotate(-3deg);
+}
+
+.moon-widget .sky-ridge {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  bottom: -3%;
+  pointer-events: none;
+}
+
+.moon-widget .sky-ridge-far {
+  height: 36%;
+  clip-path: polygon(0 39%, 4% 35%, 8% 38%, 11% 34%, 14% 40%, 18% 38%, 22% 32%, 26% 26%, 28% 27%, 32% 37%, 37% 42%, 41% 46%, 45% 44%, 49% 40%, 53% 42%, 57% 38%, 61% 39%, 66% 33%, 71% 27%, 73% 27%, 77% 34%, 81% 37%, 85% 35%, 88% 32%, 93% 36%, 96% 34%, 100% 39%, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--scene-violet) 79%, var(--scene-ink)), var(--scene-blue) 70%);
+  transform: translate(calc(var(--parallax-x, 0) * 2.5px), calc(var(--parallax-y, 0) * 2.5px));
+}
+
+.moon-widget .sky-ridge-middle {
+  height: 32%;
+  clip-path: polygon(0 23%, 3% 26%, 5% 23%, 8% 30%, 11% 33%, 14% 31%, 17% 41%, 19% 45%, 23% 49%, 27% 54%, 32% 47%, 36% 49%, 39% 45%, 41% 49%, 45% 47%, 50% 53%, 53% 50%, 58% 54%, 61% 49%, 65% 45%, 69% 49%, 72% 42%, 75% 38%, 78% 39%, 83% 30%, 88% 38%, 92% 37%, 95% 41%, 100% 35%, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, var(--scene-blue), color-mix(in oklab, var(--scene-black) 88%, var(--scene-violet)) 83%);
+  transform: translate(calc(var(--parallax-x, 0) * 4px), calc(var(--parallax-y, 0) * 3px));
+}
+
+.moon-widget .sky-valley-mist {
+  position: absolute;
+  inset: 56% -2% 6%;
+  background:
+    radial-gradient(ellipse 65% 16% at 66% 48%, color-mix(in srgb, var(--scene-gold) 21%, transparent), transparent 91%),
+    radial-gradient(ellipse 44% 13% at 35% 30%, color-mix(in srgb, var(--scene-ink) 27%, transparent), transparent 90%),
+    radial-gradient(ellipse 52% 11% at 65% 56%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 88%);
+  transform: translate(calc(var(--parallax-x, 0) * 3px), calc(var(--parallax-y, 0) * 3px));
+}
+
+.moon-widget .sky-town {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--parallax-x, 0) * 5px), calc(var(--parallax-y, 0) * 4px));
+}
+
+.moon-widget .sky-town i {
+  position: absolute;
+  width: var(--block-width);
+  height: var(--block-height);
+  min-width: 3px;
+  background: linear-gradient(90deg, var(--scene-top) 68%, var(--scene-black) 68%);
+  border-radius: 1px 1px 0 0;
+}
+
+.moon-widget .sky-town i::after {
+  content: "";
+  position: absolute;
+  top: 27%;
+  left: 21%;
+  width: 1px;
+  height: 1px;
+  background: var(--warm-window, var(--scene-gold));
+  box-shadow: 2px 3px 0 var(--warm-window, var(--scene-gold)), 0 6px 0 var(--warm-window, var(--scene-gold));
+  opacity: var(--window-opacity);
+}
+
+.moon-widget .sky-ridge-near {
+  height: 25%;
+  clip-path: polygon(0 27%, 4% 17%, 6% 12%, 9% 16%, 13% 24%, 16% 29%, 19% 32%, 22% 42%, 26% 48%, 30% 49%, 34% 56%, 38% 54%, 42% 57%, 47% 55%, 52% 59%, 55% 55%, 59% 50%, 64% 47%, 68% 39%, 73% 35%, 78% 36%, 82% 29%, 86% 25%, 90% 29%, 94% 24%, 100% 19%, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--scene-black) 81%, var(--scene-blue)), var(--scene-black) 93%);
+  transform: translate(calc(var(--parallax-x, 0) * 6px), calc(var(--parallax-y, 0) * 4px));
+}
+
+.moon-widget .sky-eaves {
+  position: absolute;
+  bottom: -4px;
+  left: -9%;
+  width: 48%;
+  height: 25%;
+  background: linear-gradient(156deg, var(--scene-top), var(--scene-black) 64%);
+  clip-path: polygon(0 42%, 22% 25%, 36% 31%, 59% 11%, 90% 65%, 100% 68%, 100% 100%, 0 100%);
+  transform: translate(calc(var(--parallax-x, 0) * 7px), calc(var(--parallax-y, 0) * 5px));
+}
+
+.moon-widget .sky-eaves i {
+  position: absolute;
+  inset: 25% 12% 0 10%;
+  background: linear-gradient(155deg, var(--scene-top), var(--scene-black));
+  clip-path: polygon(0 39%, 63% 17%, 100% 58%, 96% 61%, 96% 100%, 0 100%);
+}
+
+.moon-widget .sky-eaves b {
+  position: absolute;
+  top: 72%;
+  left: 47%;
+  width: 5px;
+  height: 6px;
+  background: var(--scene-gold);
+  opacity: 0.71;
+  box-shadow: 14px 4px 0 color-mix(in srgb, var(--scene-gold) 48%, transparent);
+}
+
+.moon-widget .sky-scene-heading {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  inset-inline: 9px;
+  text-align: center;
+  text-shadow: 0 1px 4px var(--scene-black), 0 0 10px var(--scene-black);
+}
+
+.moon-widget .sky-scene-heading h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  font-weight: 670;
+  letter-spacing: -0.052em;
+}
+
+.moon-widget .sky-scene-heading p {
+  margin: 0.22rem 0 0;
+  font-size: 0.61rem;
+  color: color-mix(in srgb, var(--scene-ink) 92%, var(--scene-blue));
+}
+
+.moon-widget .sky-moon-marker {
+  position: absolute;
+  z-index: 4;
+  left: var(--sky-x);
+  top: var(--sky-y);
+  width: 59%;
+  max-width: 122px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: var(--moon-opacity);
+  transition: left 530ms ease, top 530ms ease, width 530ms ease, opacity 340ms ease;
+  pointer-events: none;
+}
+
+.moon-widget .sky-moon-glow {
+  position: absolute;
+  inset: -48%;
+  background: radial-gradient(circle at 56% 51%, color-mix(in srgb, var(--scene-ink) 14%, transparent), transparent 52%);
+}
+
+.moon-widget .sky-moon-marker canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.moon-widget [data-zoom="true"] .sky-moon-marker {
+  left: 50%;
+  top: 56%;
+  width: 78%;
+  max-width: 164px;
+}
+
+.moon-widget [data-zoom="true"] .sky-compass {
+  opacity: 0;
+}
+
+.moon-widget .sky-painted {
+  transition: filter 450ms ease;
+}
+
+.moon-widget [data-zoom="true"] .sky-painted {
+  filter: brightness(0.5);
+}
+
+.moon-widget .sky-compass {
+  position: absolute;
+  z-index: 5;
+  inset: auto 14px 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  color: var(--scene-ink);
+  border-top: 1px solid var(--metal-glint);
+  font-size: 0.63rem;
+}
+
+.moon-widget .sky-compass span::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  height: 5px;
+  width: 1px;
+  background: var(--scene-ink);
+}
+
+.moon-widget .sky-compass-needle {
+  position: absolute;
+  top: -4px;
+  left: var(--compass-x, 50%);
+  opacity: var(--moon-opacity);
+  width: 7px;
+  height: 7px;
+  background: var(--scene-ink);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--scene-ink);
+  transform: translateX(-50%);
+  transition: left 530ms ease, opacity 340ms ease;
+}
+
+.moon-widget .sky-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  padding: 0.52rem 0.58rem 0.58rem;
+}
+
+.moon-widget .sky-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.33rem;
+  flex-wrap: wrap;
+}
+
+.moon-widget .sky-readout-summary {
+  display: grid;
+  gap: 0.17rem;
+}
+
+.moon-widget .sky-position { font-size: 0.74rem; font-weight: 680; }
+.moon-widget .sky-rise-set { font-size: 0.66rem; color: color-mix(in srgb, var(--scene-ink) 82%, var(--scene-blue)); }
+.moon-widget .sky-time-control { display: grid; gap: 0.04rem; min-width: 0; }
+
+.moon-widget .sky-time-label, .moon-widget .sky-time-ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.moon-widget .sky-time-label { font-weight: 630; font-size: 0.66rem; }
+.moon-widget .sky-time-control input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: #b4cbff;
+}
+
+.moon-widget .sky-zoom-button {
+  min-height: 29px;
+  padding: 0.28rem 0.44rem;
+  border: 1px solid var(--metal-glint);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--scene-black) 82%, var(--scene-ink));
+  color: inherit;
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.moon-widget .sky-zoom-button:disabled { opacity: 0.5; cursor: default; }
+.moon-widget .sky-zoom-button:focus-visible, .moon-widget input:focus-visible {
+  outline: 2px solid #d5e0ff;
+  outline-offset: 2px;
+}
+
+.moon-widget .sky-load-status {
+  position: absolute;
+  z-index: 5;
+  left: 0.6rem;
+  right: 0.6rem;
+  top: 49%;
+  margin: 0;
+  color: var(--scene-ink);
+  text-align: center;
+  text-shadow: 0 1px 5px var(--scene-black);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+.moon-widget .sky-time-ticks { font-size: 0.61rem; color: color-mix(in srgb, var(--scene-ink) 82%, var(--scene-blue)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-widget .sky-painted, .moon-widget .sky-painted *, .moon-widget .sky-moon-marker,
+  .moon-widget .sky-moon-marker canvas, .moon-widget .sky-compass-needle {
+    transition: none;
+  }
+}
